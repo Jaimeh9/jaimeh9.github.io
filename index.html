@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Academic website of Minghong (Jaime) Zhang, a PhD student at the SUSTech School of Design researching human–robot interaction, physiological computing, and XR.">
-  <meta name="theme-color" content="#f8f7f4">
+  <meta name="theme-color" content="#dbeeff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Minghong (Jaime) Zhang">
   <meta property="og:description" content="Academic website of Minghong (Jaime) Zhang, a PhD student at the SUSTech School of Design researching human–robot interaction, physiological computing, and XR.">
   <title>Minghong (Jaime) Zhang | Academic Website</title>
   <link rel="alternate" href="zh/index.html" hreflang="zh-CN">
-  <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/language.js"></script>
+  <link rel="icon" href="assets/favicon.png?v=glass1" sizes="64x64" type="image/png">
+  <link rel="stylesheet" href="assets/site.css?v=glass1">
+  <script defer src="assets/language.js?v=glass1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,43 +20,43 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="#about"><span class="monogram" aria-hidden="true">J</span><span>Jaime Zhang</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
+        <a href="#about" aria-current="location">About</a>
         <a href="#research">Research</a>
         <a href="#background">Background</a>
       </nav>
-      <a class="language" href="zh/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读中文版">中文</a>
+      <a class="language" href="zh/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读中文版"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>中文</a>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero wrap" id="about" aria-labelledby="name">
-      <div class="hero-copy">
-        <p class="eyebrow">PhD student</p>
-        <h1 id="name" lang="en"><span class="name-main">Minghong</span> <span class="name-family">Zhang <span class="nickname">(Jaime)</span></span></h1>
-        <p class="affiliation"><a href="https://designschool.sustech.edu.cn/en">School of Design, Southern University of Science and Technology</a></p>
-        <p class="intro">I study how robots and immersive interfaces can make physiological signals perceptible, with applications in breathing retraining, emotion regulation, and human perception.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#research">Explore research</a>
-          <a class="button secondary" href="https://orcid.org/0009-0008-4764-4977"><span class="orcid-mark" aria-hidden="true">iD</span> ORCID</a>
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="role">PhD student <span>·</span> SUSTech</p>
+          <h1 id="name" lang="en"><span class="name-main">Minghong</span> <span class="name-family">Zhang <span class="nickname">(Jaime)</span></span></h1>
+          <p class="affiliation"><a href="https://designschool.sustech.edu.cn/en">School of Design<br>Southern University of Science and Technology</a></p>
+          <p class="intro">I study how robots and immersive interfaces can make physiological signals perceptible, with applications in breathing retraining, emotion regulation, and human perception.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#research">Explore research <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <a class="button secondary" href="https://orcid.org/0009-0008-4764-4977"><span class="orcid-mark" aria-hidden="true">iD</span> ORCID <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          </div>
         </div>
-      </div>
 
-      <figure class="portrait">
-        <div class="portrait-frame">
-          <img src="assets/portrait.jpg?v=7ddeba78" width="1200" height="1200" alt="Minghong (Jaime) Zhang wearing glasses and a black shirt" fetchpriority="high">
-        </div>
-        <figcaption><span lang="en">Minghong (Jaime) Zhang</span><span lang="en">SUSTech</span></figcaption>
-      </figure>
+        <figure class="portrait">
+          <div class="portrait-frame">
+            <img src="assets/portrait.jpg?v=7ddeba78" width="1200" height="1200" alt="Minghong (Jaime) Zhang wearing glasses and a black shirt" fetchpriority="high">
+          </div>
+        </figure>
+      </div>
     </section>
 
     <section class="research" id="research" aria-labelledby="research-heading">
       <div class="wrap section-layout">
         <div class="section-heading">
-          <p class="eyebrow">Research</p>
-          <h2 id="research-heading">Publications</h2>
-          <p class="section-intro">My work spans human–robot interaction, physiological computing, and extended reality.</p>
+          <h2 id="research-heading"><span class="section-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg></span>Publications</h2>
         </div>
         <div class="research-content">
+          <p class="section-intro">My work spans human–robot interaction, physiological computing, and extended reality.</p>
           <ul class="topics" aria-label="Research areas">
             <li>Human–robot interaction</li>
             <li>Physiological computing</li>
@@ -69,7 +69,7 @@
       <h3><a href="https://doi.org/10.1145/3772363.3799149" lang="en">YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing</a></h3>
       
       <p class="authors" lang="en"><strong>Minghong Zhang</strong>, Jiakun Pei, Mirna Zordan</p>
-      <a class="doi-link" href="https://doi.org/10.1145/3772363.3799149" aria-label="View DOI for YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing">DOI <span>10.1145/3772363.3799149</span></a>
+      <a class="doi-link" href="https://doi.org/10.1145/3772363.3799149" aria-label="View DOI for YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing">DOI <span>10.1145/3772363.3799149</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </div>
   </li>
 <li class="publication">
@@ -78,7 +78,7 @@
       <h3><a href="https://doi.org/10.1145/3731459.3779331" lang="en">Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation</a></h3>
       
       <p class="authors" lang="en"><strong>Minghong Zhang</strong>, Jiakun Pei, Mirna Zordan</p>
-      <a class="doi-link" href="https://doi.org/10.1145/3731459.3779331" aria-label="View DOI for Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation">DOI <span>10.1145/3731459.3779331</span></a>
+      <a class="doi-link" href="https://doi.org/10.1145/3731459.3779331" aria-label="View DOI for Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation">DOI <span>10.1145/3731459.3779331</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </div>
   </li>
 <li class="publication">
@@ -87,7 +87,7 @@
       <h3><a href="https://doi.org/10.1145/3757374.3771478" lang="en">A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding</a></h3>
       
       <p class="authors" lang="en">Mirna Zordan, Enza Migliore, <strong>Minghong Zhang</strong>, Peiyue Lin</p>
-      <a class="doi-link" href="https://doi.org/10.1145/3757374.3771478" aria-label="View DOI for A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding">DOI <span>10.1145/3757374.3771478</span></a>
+      <a class="doi-link" href="https://doi.org/10.1145/3757374.3771478" aria-label="View DOI for A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding">DOI <span>10.1145/3757374.3771478</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </div>
   </li>
 <li class="publication">
@@ -96,7 +96,7 @@
       <h3><a href="https://doi.org/10.1145/3786995.3787042" lang="en">Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking</a></h3>
       
       <p class="authors" lang="en">Xufeng Chang, Xinan Yang, <strong>Minghong Zhang</strong>, Mirna Zordan</p>
-      <a class="doi-link" href="https://doi.org/10.1145/3786995.3787042" aria-label="View DOI for Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking">DOI <span>10.1145/3786995.3787042</span></a>
+      <a class="doi-link" href="https://doi.org/10.1145/3786995.3787042" aria-label="View DOI for Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking">DOI <span>10.1145/3786995.3787042</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </div>
   </li>
           </ol>
@@ -107,8 +107,7 @@
     <section class="background" id="background" aria-labelledby="background-heading">
       <div class="wrap section-layout">
         <div class="section-heading">
-          <p class="eyebrow">Background</p>
-          <h2 id="background-heading">Education & experience</h2>
+          <h2 id="background-heading"><span class="section-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg></span>Education & experience</h2>
         </div>
         <div class="background-content">
           <ol class="timeline">

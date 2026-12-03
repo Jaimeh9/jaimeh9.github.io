@@ -7,3 +7,33 @@ function keepSection() {
 
 keepSection();
 window.addEventListener('hashchange', keepSection);
+
+const links = [...document.querySelectorAll('.site-nav a')];
+const sections = links.map(link => document.querySelector(link.hash));
+const header = document.querySelector('.site-header');
+
+let current = -1;
+
+function highlightSection() {
+  const marker = header.getBoundingClientRect().bottom + 32;
+  let active = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= marker) active = index;
+  });
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+    active = sections.length - 1;
+  }
+  if (active === current) return;
+  current = active;
+  links.forEach((link, index) => {
+    if (index === active) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+highlightSection();
+window.addEventListener('scroll', highlightSection, { passive: true });
+window.addEventListener('resize', highlightSection);
