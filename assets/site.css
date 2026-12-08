@@ -52,10 +52,9 @@ a:focus-visible { outline: 3px solid #0052bf; outline-offset: 4px; }
 }
 .wordmark,.language,.site-nav,.button,.role,.hero-actions,.doi-link { display: inline-flex; align-items: center; }
 .wordmark { gap: 10px; width: fit-content; font-weight: 700; font-size: 1.09rem; letter-spacing: -.035em; }
-.monogram,.orcid-mark,.section-icon { display: inline-grid; place-items: center; flex: none; }
-.monogram {
+.brand-dot,.orcid-mark,.section-icon { display: inline-grid; place-items: center; flex: none; }
+.brand-dot {
   width: 38px; height: 38px; border-radius: 50%;
-  font-size: 23px; font-weight: 600; color: white;
   background: radial-gradient(ellipse at 32% 0%,#9eeaff,transparent 51%),linear-gradient(145deg,#3fafff,#0042cd 72%,#57caff);
   box-shadow: var(--rim),0 3px 10px #0071ef45;
 }
@@ -170,7 +169,7 @@ h3:lang(zh) { letter-spacing: 0; }
   .site-header { padding-top: 10px; }
   .header-inner { grid-template-columns: 1fr auto; padding: 9px 12px; border-radius: 26px; gap: 5px; }
   .wordmark { font-size: 1rem; }
-  .monogram { width: 33px; height: 33px; }
+  .brand-dot { width: 33px; height: 33px; }
   .language { font-size: .87rem; padding: 6px 12px; }
   .site-nav { grid-column: 1/-1; grid-row: 2; justify-content: space-around; }
   .site-nav a { flex: 1 0 auto; text-align: center; padding: 7px 3px; font-size: .88rem; }
