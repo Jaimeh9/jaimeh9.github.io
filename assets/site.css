@@ -76,6 +76,7 @@ a:focus-visible { outline: 3px solid #0052bf; outline-offset: 4px; }
 }
 .role { gap: .55rem; font-size: .98rem; font-weight: 600; color: #164883; }
 .role::before {
+  flex: none;
   content: ""; width: 9px; height: 9px; border-radius: 50%;
   background: #0879fc; box-shadow: 0 0 0 5px #1486ff16,0 0 14px #238bff80;
   margin: 0 5px;
