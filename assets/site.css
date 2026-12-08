@@ -123,7 +123,7 @@ h2:lang(zh) { letter-spacing: 0; }
 .section-intro { margin: 21px 0 16px; color: var(--muted); font-size: 1.07rem; }
 .topics { display: flex; gap: 9px; flex-wrap: wrap; }
 .topics li { border: 1px solid #fff; background: #d9ecffbf; padding: 5px 13px; border-radius: 24px; font-size: .89rem; color: #134e8f; }
-.publications,.timeline,.experience {
+.publications,.timeline {
   margin-top: 32px; padding: 0 clamp(20px,3vw,42px);
   border: 1px solid #fff; border-radius: 28px; background: #ffffffa3;
   box-shadow: var(--rim),0 12px 32px #1448800c;
@@ -135,13 +135,11 @@ h2:lang(zh) { letter-spacing: 0; }
 .pub-meta span + span { color: var(--muted); font-weight: 400; }
 h3 { font-size: clamp(1.1rem,1.5vw,1.29rem); line-height: 1.38; letter-spacing: -.018em; }
 h3:lang(zh) { letter-spacing: 0; }
-.translation,.authors,.timeline p,.experience p:last-child,.site-footer p { margin-top: .45rem; color: var(--muted); }
+.translation,.authors,.timeline p,.site-footer p { margin-top: .45rem; color: var(--muted); }
 .authors strong { color: var(--ink); }
 .doi-link { margin-top: .8rem; gap: .35em; font-size: .9rem; color: var(--blue); overflow-wrap: anywhere; }
 .doi-link svg { width: 15px; height: 15px; flex: none; }
 .background { background: radial-gradient(ellipse at 95% 60%,#aedaff,transparent 56%),linear-gradient(#e1efff,#eff8ff); padding-top: 10px; }
-.experience { padding-block: 26px; margin-top: 20px; }
-.experience h3 { margin-top: 6px; }
 .site-footer { padding-block: 45px; background: linear-gradient(100deg,#e3f3ffed,#dcf0ff66),url("azure.webp") center 72% / cover; border-top: 1px solid white; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .site-footer h2 { font-size: 1.7rem; letter-spacing: -.02em; }
@@ -184,5 +182,5 @@ h3:lang(zh) { letter-spacing: 0; }
   .section-icon { width: 43px; height: 43px; }
 }
 @media (prefers-reduced-transparency:reduce) {
-  .header-inner,.secondary,.language,.site-nav a[aria-current],.publications,.timeline,.experience { background: #f5faff; }
+  .header-inner,.secondary,.language,.site-nav a[aria-current],.publications,.timeline { background: #f5faff; }
 }
