@@ -21,7 +21,9 @@ function highlightSection() {
     if (section.getBoundingClientRect().top <= marker) active = index;
   });
   if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-    active = sections.length - 1;
+    const target = links.findIndex(link => link.hash === window.location.hash);
+    active = target >= 0 && sections[target].getBoundingClientRect().top >= marker - 34
+      ? target : sections.length - 1;
   }
   if (active === current) return;
   current = active;
@@ -35,5 +37,6 @@ function highlightSection() {
 }
 
 highlightSection();
+window.addEventListener('hashchange', highlightSection);
 window.addEventListener('scroll', highlightSection, { passive: true });
 window.addEventListener('resize', highlightSection);

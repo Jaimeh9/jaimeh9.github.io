@@ -141,7 +141,12 @@ h3:lang(zh) { letter-spacing: 0; }
 .doi-link svg { width: 15px; height: 15px; flex: none; }
 .background { background: radial-gradient(ellipse at 95% 60%,#aedaff,transparent 56%),linear-gradient(#e1efff,#eff8ff); padding-top: 10px; }
 .site-footer { padding-block: 45px; background: linear-gradient(100deg,#e3f3ffed,#dcf0ff66),url("azure.webp") center 72% / cover; border-top: 1px solid white; }
-.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.footer-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.footer-inner section { min-width: 0; }
+.email { display: inline-flex; align-items: center; gap: 8px; margin-top: .45rem; color: var(--blue); overflow-wrap: anywhere; }
+.email:hover { text-decoration: underline; }
+.email svg { flex: none; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .site-footer h2 { font-size: 1.7rem; letter-spacing: -.02em; }
 .site-footer p a { color: var(--blue); text-decoration: underline; }
 @media (hover:hover) {
@@ -156,7 +161,7 @@ h3:lang(zh) { letter-spacing: 0; }
 }
 @media (max-width: 850px) {
   .wrap { width: 92%; }
-  .site-nav a { padding-inline: 12px; }
+  .site-nav a { padding-inline: 9px; }
   .hero-inner { gap: 4%; }
   .intro { font-size: 1rem; }
 }
@@ -168,7 +173,7 @@ h3:lang(zh) { letter-spacing: 0; }
   .monogram { width: 33px; height: 33px; }
   .language { font-size: .87rem; padding: 6px 12px; }
   .site-nav { grid-column: 1/-1; grid-row: 2; justify-content: space-around; }
-  .site-nav a { flex: 1; text-align: center; padding: 7px 5px; font-size: .88rem; }
+  .site-nav a { flex: 1 0 auto; text-align: center; padding: 7px 3px; font-size: .88rem; }
   .hero { background-size: auto,auto 100%; background-position: center,65% center;
     background-image: linear-gradient(#deefffb3,#e9f5fff0 35%,#e8f4ffb8 54%,transparent 72%),url("azure.webp"); }
   .hero-inner { grid-template-columns: 1fr; gap: 34px; }
