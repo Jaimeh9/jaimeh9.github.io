@@ -1,42 +1,212 @@
-const languageLink = document.querySelector('.language');
-const languagePage = languageLink.getAttribute('href');
-
-function keepSection() {
-  languageLink.setAttribute('href', languagePage + window.location.hash);
-}
-
-keepSection();
-window.addEventListener('hashchange', keepSection);
-
-const links = [...document.querySelectorAll('.site-nav a')];
-const sections = links.map(link => document.querySelector(link.hash));
-const header = document.querySelector('.site-header');
-
-let current = -1;
-
-function highlightSection() {
-  const marker = header.getBoundingClientRect().bottom + 32;
-  let active = 0;
-  sections.forEach((section, index) => {
-    if (section.getBoundingClientRect().top <= marker) active = index;
-  });
-  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-    const target = links.findIndex(link => link.hash === window.location.hash);
-    active = target >= 0 && sections[target].getBoundingClientRect().top >= marker - 34
-      ? target : sections.length - 1;
+(function behavior(){
+  const $ = (s, parent = document) => parent.querySelector(s);
+  const all = (s, parent = document) => [...parent.querySelectorAll(s)];
+  const root = document.documentElement;
+  const zh = root.lang.startsWith('zh');
+  const t = (a,b) => zh ? b : a;
+  const header = $('.site-header');
+  const nav = $('.site-nav');
+  const menu = $('.menu-toggle');
+  const links = all('a',nav);
+  const sections = links.map(a=>$(a.hash));
+  const lang = $('.language');
+  const alt = lang.getAttribute('href');
+  const years = $('.years');
+  const papers = all('.publication');
+  const theme = $('.theme');
+  const dialog = $('#citation');
+  const formats = $('.formats');
+  const pre = $('pre',dialog);
+  const download = $('.download');
+  const status = $('.status',dialog);
+  let year = '', current = -1, selected, downloadUrl;
+  function setTheme(dark){
+    root.dataset.theme = dark ? 'dark' : 'light';
+    theme.setAttribute('aria-pressed',String(dark));
+    theme.title = t(dark?'Light mode':'Dark mode',dark?'浅色模式':'深色模式');
+    $('meta[name="theme-color"]').content = dark ? '#0b192b' : '#eff7ff';
   }
-  if (active === current) return;
-  current = active;
-  links.forEach((link, index) => {
-    if (index === active) {
-      link.setAttribute('aria-current', 'location');
-    } else {
-      link.removeAttribute('aria-current');
-    }
+  setTheme(root.dataset.theme === 'dark');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+  let activeSwitch;
+  theme.onclick = ()=>{
+    const change=()=>{
+      setTheme(root.dataset.theme!=='dark');
+      try{ localStorage.setItem('jh-theme',root.dataset.theme) }catch{}
+    };
+    if(!document.startViewTransition || reduce.matches || $('.hero.still')) return change();
+    activeSwitch?.skipTransition();
+    const box=theme.getBoundingClientRect();
+    const x=box.left+box.width/2, y=box.top+box.height/2;
+    root.style.setProperty('--origin',x+'px '+y+'px');
+    root.style.setProperty('--reach',Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+'px');
+    root.classList.add('switching');
+    const transition = document.startViewTransition(change);
+    // A second click or a backgrounded tab can skip the visual transition.
+    transition.ready.catch(()=>{});
+    const finish=()=>{if(activeSwitch===transition) root.classList.remove('switching')};
+    activeSwitch=transition;
+    transition.finished.then(finish, finish);
+  };
+  function toggleMenu(open) {
+    header.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',String(open));
+  }
+  menu.onclick = ()=>{const open = !header.classList.contains('open'); toggleMenu(open); if(open) links[0].focus({preventScroll:true})};
+  document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggleMenu(false)});
+  document.addEventListener('focusin',e=>{if(!header.contains(e.target)) toggleMenu(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&header.classList.contains('open')){toggleMenu(false);menu.focus()}
   });
-}
-
-highlightSection();
-window.addEventListener('hashchange', highlightSection);
-window.addEventListener('scroll', highlightSection, { passive: true });
-window.addEventListener('resize', highlightSection);
+  function slide(group){
+    const item = $('[aria-current],[aria-pressed=true]',group);
+    if(!item?.offsetWidth) return;
+    group.style.setProperty('--pill-w', item.offsetWidth+'px');
+    group.style.setProperty('--pill-x', item.offsetLeft+'px');
+    group.classList.add('ready');
+  }
+  function languageTarget(){
+    lang.setAttribute('href',alt + (year ? '?year='+year : '') + (current>0 ? links[current].hash : ''));
+  }
+  function update(){
+    const top = header.offsetHeight;
+    let index = 0;
+    const positions = sections.map(s=>s.getBoundingClientRect().top);
+    if (scrollY+innerHeight >= root.scrollHeight-2){
+      const target = links.findIndex(a=>a.hash===location.hash);
+      index = target>=2 && positions[target]>=top-2 ? target : links.length-1;
+    } else {
+      positions.forEach((y,i)=>{ if(y<=top+Math.min(90,innerHeight*.12)) index=i });
+    }
+    header.classList.toggle('scrolled',scrollY>12);
+    if(current===index) return;
+    current=index;
+    links.forEach((link,i)=>{
+      if(i===index) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    slide(nav);
+    languageTarget();
+  }
+  let queued=false;
+  function schedule(){
+    if(queued) return;
+    queued=true;
+    requestAnimationFrame(()=>{queued=false;update()});
+  }
+  addEventListener('hashchange',schedule);
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',()=>{toggleMenu(false);all('.segmented').forEach(slide);schedule()});
+  addEventListener('pageshow',schedule);
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const reveal=new IntersectionObserver(entries=>{
+      entries.forEach(({target,isIntersecting,boundingClientRect})=>{
+        if(!isIntersecting) return;
+        reveal.unobserve(target);
+        if(boundingClientRect.top>0 && !$('.hero.still') && !reduce.matches) {
+          target.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:530,easing:'cubic-bezier(.22,.72,.23,1)'});
+        }
+      });
+    },{threshold:.035});
+    for(const el of all('.art,.timeline li,.footer-inner section')){
+      if(el.getBoundingClientRect().top>innerHeight) reveal.observe(el);
+    }
+  }
+  function filter(button,animate){
+    year = button.dataset.filter;
+    all('button',years).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    slide(years);
+    papers.forEach(row=>{
+      row.hidden = !!year && year!==row.dataset.year;
+      row.classList.remove('enter');
+    });
+    if(animate){
+      const url = new URL(location.href);
+      if(year) url.searchParams.set('year',year);
+      else url.searchParams.delete('year');
+      try{ history.replaceState(null,'',url) }catch{}
+      void years.offsetWidth;
+      papers.filter(row=>!row.hidden).forEach((row,i)=>{
+        row.style.animationDelay=(i*46)+'ms';
+        row.classList.add('enter');
+      });
+    }
+    languageTarget();
+    schedule();
+  }
+  const choices=all('button',years);
+  for (const button of choices) button.onclick=()=>{ if(year!==button.dataset.filter) filter(button,true) };
+  filter(choices.find(b=>b.dataset.filter===new URLSearchParams(location.search).get('year')) || choices[0],false);
+  update();
+  const footer=document.querySelector('.site-footer');
+  const ns='http://www.w3.org/2000/svg';
+  const lines=document.createElementNS(ns,'svg');
+  lines.setAttribute('viewBox','0 0 1100 205');
+  lines.setAttribute('preserveAspectRatio','none');
+  lines.setAttribute('aria-hidden','true');
+  lines.classList.add('undertow');
+  for(let i=0;i<30;i++){
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d', 'M-10 '+(132+i*4.3)+' C365 '+(40+i*7)+' 520 '+(308-i*5.1)+' 795 '+(114+i*2.7)+' S1040 '+(135-i*3.1)+' 1120 '+(76-i*2.45));
+    lines.appendChild(path);
+  }
+  footer.prepend(lines);
+  const copyText=async text=>{
+    try{await navigator.clipboard.writeText(text);return true}catch{}
+    const input = document.createElement('textarea');
+    input.value=text;
+    input.style.cssText='position:fixed;opacity:0;left:0;top:0';
+    const focus=document.activeElement;
+    (dialog.open ? dialog : document.body).append(input);
+    input.select();
+    let success=false;
+    try{success=document.execCommand('copy')}catch{}
+    input.remove();
+    focus?.focus({preventScroll:true});
+    return success;
+  };
+  function setFormat(button){
+    const format=button.dataset.format;
+    all('button',formats).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const bib = format==='bib';
+    pre.textContent=$('template.'+format,selected).content.textContent;
+    pre.classList.toggle('bib',bib);
+    pre.scrollTop=0;
+    if(downloadUrl) URL.revokeObjectURL(downloadUrl);
+    downloadUrl=URL.createObjectURL(new Blob([pre.textContent+'\n'],{type:'text/plain;charset=utf-8'}));
+    download.href=downloadUrl;
+    download.download='Minghong-Zhang-'+selected.id+(bib?'.bib':'.txt');
+    status.textContent='';
+    slide(formats);
+  }
+  all('button',formats).forEach(b=>b.onclick=()=>setFormat(b));
+  all('.cite').forEach(b=>b.onclick=()=>{
+    selected=b.closest('.publication');
+    dialog.showModal();
+    setFormat($('button',formats));
+  });
+  $('.close',dialog).onclick=()=>dialog.close();
+  dialog.addEventListener('click',e=>{
+    if (e.target!==dialog) return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close',()=>{
+    if(downloadUrl) URL.revokeObjectURL(downloadUrl);
+    downloadUrl=null;
+    $('.cite',selected).focus({preventScroll:true});
+  });
+  $('.copy-citation').onclick=async()=>{
+    status.textContent=await copyText(pre.textContent) ? t('Citation copied','已复制引用') : t('Select the citation above to copy it.','请选择上方内容手动复制。');
+  };
+  const copy=$('.email-copy'),toast=$('.toast');
+  let timeout;
+  copy.onclick=async()=>{
+    const done=await copyText($('.email').textContent);
+    copy.classList.toggle('done',done);
+    toast.textContent=done?t('Email address copied','邮箱地址已复制'):t('Select the address to copy it.','请选中邮箱地址手动复制。');
+    toast.classList.add('visible');
+    clearTimeout(timeout);
+    timeout=setTimeout(()=>{copy.classList.remove('done');toast.classList.remove('visible')},2100);
+  };
+})();

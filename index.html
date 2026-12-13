@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Minghong (Jaime) Zhang is a PhD student in Intelligent Manufacturing and Robotics at the SUSTech School of Design. He explores how robotics, immersive interfaces, and physiological computing can help people sense, understand, and regulate their bodily states.">
-  <meta name="theme-color" content="#dbeeff">
+  <meta name="theme-color" content="#f6fbff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Minghong (Jaime) Zhang">
   <meta property="og:description" content="Minghong (Jaime) Zhang is a PhD student in Intelligent Manufacturing and Robotics at the SUSTech School of Design. He explores how robotics, immersive interfaces, and physiological computing can help people sense, understand, and regulate their bodily states.">
@@ -12,106 +12,179 @@
   <link rel="alternate" href="zh/index.html" hreflang="zh-CN">
   <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="assets/favicon.png?v=blue-j-2" sizes="64x64" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=round-dot">
-  <script defer src="assets/language.js?v=contact"></script>
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jh-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <link rel="stylesheet" href="assets/site.css?v=tide-3">
+  <script defer src="assets/language.js?v=tide-3"></script>
+  <script defer src="assets/field.js?v=tide-3"></script>
+  <script defer src="assets/studies.js?v=tide-3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#about" lang="en"><span class="brand-dot" aria-hidden="true"></span><span>Minghong Zhang</span></a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#about" lang="en"><span class="brand-dot" aria-hidden="true"></span>Minghong Zhang</a>
+      <nav class="site-nav segmented" aria-label="Main navigation" id="navigation">
         <a href="#about" aria-current="location">About</a>
-        <a href="#research">Research</a>
+        <a href="#research">Publications</a>
         <a href="#background">Education</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="language" href="zh/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读中文版"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>中文</a>
+      <div class="header-actions">
+        <a class="language" href="zh/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读中文版"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>中文</a>
+        <button class="theme enhance" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.45A9 9 0 0 1 9.55 3.6a9 9 0 1 0 10.85 10.85Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Main navigation"><span></span><span></span></button>
+      </div>
     </div>
   </header>
-
   <main id="main" tabindex="-1">
     <section class="hero" id="about" aria-labelledby="name">
+      <div class="atmosphere" aria-hidden="true"><canvas id="field"></canvas></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="role">PhD student in Intelligent Manufacturing and Robotics</p>
-          <h1 id="name" lang="en"><span class="name-main">Minghong</span> <span class="name-family">Zhang <span class="nickname">(Jaime)</span></span></h1>
-          <p class="affiliation"><a href="https://designschool.sustech.edu.cn/en">School of Design<br>Southern University of Science and Technology</a></p>
+          <h1 id="name" aria-label="Minghong (Jaime) Zhang">Minghong<br>Zhang <span class="sr-only">(Jaime)</span><svg class="signature" aria-hidden="true" viewBox="0 0 190 96" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M23 24C45 14 96 5 95 10C94 14 70 15 65 24C57 38 32 89 13 83C-1 79 37 55 64 49M46 24L75 15M80 44C82 32 59 47 59 56C59 64 76 46 81 40C71 60 78 58 94 41C87 58 90 56 109 39L100 55Q125 26 116 44L111 54Q137 27 129 43C118 67 159 31 145 35C139 36 131 50 138 53Q148 56 169 41M99 30L102 26"/><path pathLength="1" d="M45 78Q102 60 183 59"/></svg></h1>
+          <p class="affiliation"><a href="https://designschool.sustech.edu.cn/en">School of Design<br>Southern University of Science and Technology<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></p>
           <p class="intro">I explore how robotics, immersive interfaces, and physiological computing can help people sense, understand, and regulate their bodily states.</p>
           <div class="hero-actions">
             <a class="button primary" href="#research">Explore research <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-            <a class="button secondary" href="https://orcid.org/0009-0008-4764-4977"><span class="orcid-mark" aria-hidden="true">iD</span> ORCID <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+            <a class="button glass" href="https://orcid.org/0009-0008-4764-4977"><span class="orcid-mark" aria-hidden="true">iD</span> ORCID <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
           </div>
         </div>
-
         <figure class="portrait">
+          <div class="orbit outer"><i></i></div><div class="orbit inner"><i></i></div>
           <div class="portrait-frame">
             <img src="assets/portrait.jpg?v=7ddeba78" width="1200" height="1200" alt="Minghong (Jaime) Zhang wearing glasses and a black shirt" fetchpriority="high">
           </div>
         </figure>
       </div>
+      <button class="motion" aria-label="Pause animation" hidden><span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12" stroke-width="2.7"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></svg></button>
     </section>
-
     <section class="research" id="research" aria-labelledby="research-heading">
-      <div class="wrap section-layout">
+      <div class="wrap">
         <div class="section-heading">
-          <h2 id="research-heading"><span class="section-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg></span>Publications</h2>
+          <h2 id="research-heading">Publications</h2>
+          <div class="years segmented enhance" role="group" aria-label="Filter by year">
+            <button aria-pressed="true" data-filter="">All</button><button aria-pressed="false" data-filter="2026">2026</button><button aria-pressed="false" data-filter="2025">2025</button>
+          </div>
         </div>
-        <div class="research-content">
-          <ol class="publications">
-            <li class="publication">
-    <div class="pub-meta"><strong>IJHCI (Q1)</strong><span lang="en">International Journal of Human–Computer Interaction</span><span>2026</span></div>
+        <ol class="publications">
+          <li class="publication" data-year="2026" id="paper-1">
+    <a class="art" href="https://doi.org/10.1080/10447318.2026.2776754" tabindex="-1" aria-label="YOUBLUE: Exploring an Embodied Robotic Biofeedback System for Interoceptive Sensibility"><canvas class="study" data-study="0" width="510" height="348" aria-hidden="true"></canvas></a>
     <div class="pub-content">
-      <h3><a href="https://doi.org/10.1080/10447318.2026.2776754" lang="en">YOUBLUE: Exploring an Embodied Robotic Biofeedback System for Interoceptive Sensibility</a></h3>
+      <div class="venue"><span>IJHCI (Q1)<small class="inline-year"> · 2026</small></span><span lang="en">International Journal of Human–Computer Interaction</span></div>
+      <h3><a href="https://doi.org/10.1080/10447318.2026.2776754">YOUBLUE: Exploring an Embodied Robotic Biofeedback System for Interoceptive Sensibility</a></h3>
+      
       <p class="authors" lang="en"><strong>Minghong Zhang</strong>, Jiakun Pei, Zixian Lei, Mirna Zordan</p>
-      <a class="doi-link" href="https://doi.org/10.1080/10447318.2026.2776754" aria-label="View DOI for YOUBLUE: Exploring an Embodied Robotic Biofeedback System for Interoceptive Sensibility">DOI <span>10.1080/10447318.2026.2776754</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <div class="paper-tools">
+        <a class="doi-link" href="https://doi.org/10.1080/10447318.2026.2776754">DOI <span>10.1080/10447318.2026.2776754</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <button class="cite enhance" aria-haspopup="dialog" aria-label="Cite YOUBLUE: Exploring an Embodied Robotic Biofeedback System for Interoceptive Sensibility"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H4v6h5q0 4-4 6m15-12h-6v6h5q0 4-4 6" stroke-width="2"/></svg>Cite</button>
+      </div>
+      <template class="bib">@article{Zhang2026Youblue,
+  title = {{YOUBLUE: Exploring an Embodied Robotic Biofeedback System for Interoceptive Sensibility}},
+  author = {Zhang, Minghong and Pei, Jiakun and Lei, Zixian and Zordan, Mirna},
+  journal = {International Journal of Human–Computer Interaction},
+  year = {2026},
+  doi = {10.1080/10447318.2026.2776754}
+}</template>
+      <template class="plain">Minghong Zhang, Jiakun Pei, Zixian Lei, Mirna Zordan (2026). YOUBLUE: Exploring an Embodied Robotic Biofeedback System for Interoceptive Sensibility. International Journal of Human–Computer Interaction. https://doi.org/10.1080/10447318.2026.2776754</template>
     </div>
+    <span class="year">2026</span>
   </li>
-<li class="publication">
-    <div class="pub-meta"><span lang="en">CHI 2026 Extended Abstracts</span><span>2026</span></div>
+<li class="publication" data-year="2026" id="paper-2">
+    <a class="art" href="https://doi.org/10.1145/3772363.3799149" tabindex="-1" aria-label="YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing"><canvas class="study" data-study="1" width="510" height="348" aria-hidden="true"></canvas></a>
     <div class="pub-content">
-      <h3><a href="https://doi.org/10.1145/3772363.3799149" lang="en">YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing</a></h3>
+      <div class="venue"><span>CHI 2026 Extended Abstracts</span></div>
+      <h3><a href="https://doi.org/10.1145/3772363.3799149">YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing</a></h3>
+      
       <p class="authors" lang="en"><strong>Minghong Zhang</strong>, Jiakun Pei, Mirna Zordan</p>
-      <a class="doi-link" href="https://doi.org/10.1145/3772363.3799149" aria-label="View DOI for YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing">DOI <span>10.1145/3772363.3799149</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <div class="paper-tools">
+        <a class="doi-link" href="https://doi.org/10.1145/3772363.3799149">DOI <span>10.1145/3772363.3799149</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <button class="cite enhance" aria-haspopup="dialog" aria-label="Cite YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H4v6h5q0 4-4 6m15-12h-6v6h5q0 4-4 6" stroke-width="2"/></svg>Cite</button>
+      </div>
+      <template class="bib">@inproceedings{Zhang2026YouAndBlue,
+  title = {{YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing}},
+  author = {Zhang, Minghong and Pei, Jiakun and Zordan, Mirna},
+  booktitle = {CHI 2026 Extended Abstracts},
+  year = {2026},
+  doi = {10.1145/3772363.3799149}
+}</template>
+      <template class="plain">Minghong Zhang, Jiakun Pei, Mirna Zordan (2026). YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing. CHI 2026 Extended Abstracts. https://doi.org/10.1145/3772363.3799149</template>
     </div>
+    <span class="year">2026</span>
   </li>
-<li class="publication">
-    <div class="pub-meta"><span lang="en">TEI 2026</span><span>2026</span></div>
+<li class="publication" data-year="2026" id="paper-3">
+    <a class="art" href="https://doi.org/10.1145/3731459.3779331" tabindex="-1" aria-label="Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation"><canvas class="study" data-study="2" width="510" height="348" aria-hidden="true"></canvas></a>
     <div class="pub-content">
-      <h3><a href="https://doi.org/10.1145/3731459.3779331" lang="en">Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation</a></h3>
+      <div class="venue"><span>TEI 2026</span></div>
+      <h3><a href="https://doi.org/10.1145/3731459.3779331">Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation</a></h3>
+      
       <p class="authors" lang="en"><strong>Minghong Zhang</strong>, Jiakun Pei, Mirna Zordan</p>
-      <a class="doi-link" href="https://doi.org/10.1145/3731459.3779331" aria-label="View DOI for Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation">DOI <span>10.1145/3731459.3779331</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <div class="paper-tools">
+        <a class="doi-link" href="https://doi.org/10.1145/3731459.3779331">DOI <span>10.1145/3731459.3779331</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <button class="cite enhance" aria-haspopup="dialog" aria-label="Cite Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H4v6h5q0 4-4 6m15-12h-6v6h5q0 4-4 6" stroke-width="2"/></svg>Cite</button>
+      </div>
+      <template class="bib">@inproceedings{Zhang2026Robots,
+  title = {{Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation}},
+  author = {Zhang, Minghong and Pei, Jiakun and Zordan, Mirna},
+  booktitle = {TEI 2026},
+  year = {2026},
+  doi = {10.1145/3731459.3779331}
+}</template>
+      <template class="plain">Minghong Zhang, Jiakun Pei, Mirna Zordan (2026). Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation. TEI 2026. https://doi.org/10.1145/3731459.3779331</template>
     </div>
+    <span class="year">2026</span>
   </li>
-<li class="publication">
-    <div class="pub-meta"><span lang="en">SIGGRAPH Asia 2025 Posters</span><span>2025</span></div>
+<li class="publication" data-year="2025" id="paper-4">
+    <a class="art" href="https://doi.org/10.1145/3757374.3771478" tabindex="-1" aria-label="A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding"><canvas class="study" data-study="3" width="510" height="348" aria-hidden="true"></canvas></a>
     <div class="pub-content">
-      <h3><a href="https://doi.org/10.1145/3757374.3771478" lang="en">A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding</a></h3>
+      <div class="venue"><span>SIGGRAPH Asia 2025 Posters</span></div>
+      <h3><a href="https://doi.org/10.1145/3757374.3771478">A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding</a></h3>
+      
       <p class="authors" lang="en">Mirna Zordan, Enza Migliore, <strong>Minghong Zhang</strong>, Peiyue Lin</p>
-      <a class="doi-link" href="https://doi.org/10.1145/3757374.3771478" aria-label="View DOI for A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding">DOI <span>10.1145/3757374.3771478</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <div class="paper-tools">
+        <a class="doi-link" href="https://doi.org/10.1145/3757374.3771478">DOI <span>10.1145/3757374.3771478</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <button class="cite enhance" aria-haspopup="dialog" aria-label="Cite A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H4v6h5q0 4-4 6m15-12h-6v6h5q0 4-4 6" stroke-width="2"/></svg>Cite</button>
+      </div>
+      <template class="bib">@inproceedings{Zordan2025Biosensing,
+  title = {{A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding}},
+  author = {Zordan, Mirna and Migliore, Enza and Zhang, Minghong and Lin, Peiyue},
+  booktitle = {SIGGRAPH Asia 2025 Posters},
+  year = {2025},
+  doi = {10.1145/3757374.3771478}
+}</template>
+      <template class="plain">Mirna Zordan, Enza Migliore, Minghong Zhang, Peiyue Lin (2025). A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding. SIGGRAPH Asia 2025 Posters. https://doi.org/10.1145/3757374.3771478</template>
     </div>
+    <span class="year">2025</span>
   </li>
-<li class="publication">
-    <div class="pub-meta"><span lang="en">ICHEC 2025</span><span>2025</span></div>
+<li class="publication" data-year="2025" id="paper-5">
+    <a class="art" href="https://doi.org/10.1145/3786995.3787042" tabindex="-1" aria-label="Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking"><canvas class="study" data-study="4" width="510" height="348" aria-hidden="true"></canvas></a>
     <div class="pub-content">
-      <h3><a href="https://doi.org/10.1145/3786995.3787042" lang="en">Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking</a></h3>
+      <div class="venue"><span>ICHEC 2025</span></div>
+      <h3><a href="https://doi.org/10.1145/3786995.3787042">Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking</a></h3>
+      
       <p class="authors" lang="en">Xufeng Chang, Xinan Yang, <strong>Minghong Zhang</strong>, Mirna Zordan</p>
-      <a class="doi-link" href="https://doi.org/10.1145/3786995.3787042" aria-label="View DOI for Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking">DOI <span>10.1145/3786995.3787042</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <div class="paper-tools">
+        <a class="doi-link" href="https://doi.org/10.1145/3786995.3787042">DOI <span>10.1145/3786995.3787042</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <button class="cite enhance" aria-haspopup="dialog" aria-label="Cite Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H4v6h5q0 4-4 6m15-12h-6v6h5q0 4-4 6" stroke-width="2"/></svg>Cite</button>
+      </div>
+      <template class="bib">@inproceedings{Chang2025Fourfolds,
+  title = {{Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking}},
+  author = {Chang, Xufeng and Yang, Xinan and Zhang, Minghong and Zordan, Mirna},
+  booktitle = {ICHEC 2025},
+  year = {2025},
+  doi = {10.1145/3786995.3787042}
+}</template>
+      <template class="plain">Xufeng Chang, Xinan Yang, Minghong Zhang, Mirna Zordan (2025). Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking. ICHEC 2025. https://doi.org/10.1145/3786995.3787042</template>
     </div>
+    <span class="year">2025</span>
   </li>
-          </ol>
-        </div>
+        </ol>
       </div>
     </section>
-
     <section class="background" id="background" aria-labelledby="background-heading">
-      <div class="wrap section-layout">
-        <div class="section-heading">
-          <h2 id="background-heading"><span class="section-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg></span>Education</h2>
-        </div>
-        <div class="background-content">
-          <ol class="timeline">
-            <li>
+      <div class="wrap education-inner">
+        <h2 id="background-heading">Education</h2>
+        <ol class="timeline"><li>
     <span class="period">Present</span>
     <div><h3>PhD in Intelligent Manufacturing and Robotics</h3><p>School of Design, Southern University of Science and Technology</p></div>
   </li>
@@ -122,25 +195,23 @@
 <li>
     <span class="period">2019–2022</span>
     <div><h3>MRes Design</h3><p>CKAD, Shantou University</p></div>
-  </li>
-          </ol>
-        </div>
+  </li></ol>
       </div>
     </section>
   </main>
-
   <footer class="site-footer" id="contact">
-    <div class="wrap footer-inner">
-      <section>
-        <h2>Contact</h2>
-        <a class="email" href="mailto:12431504@mail.sustech.edu.cn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>12431504@mail.sustech.edu.cn</a>
-        <div class="profile-links">
-          <a class="button secondary" href="https://www.linkedin.com/in/minghong-zhang-373921268/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="22" height="22" rx="2.5" fill="#0A66C2" stroke="none"/>
+    <div class="wrap">
+      <div class="footer-inner">
+        <section>
+          <h2>Contact</h2>
+          <div class="email-row"><a class="email" href="mailto:12431504@mail.sustech.edu.cn">12431504@mail.sustech.edu.cn</a><button class="copy enhance email-copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button></div>
+          <div class="profile-links">
+            <a class="button glass" href="https://www.linkedin.com/in/minghong-zhang-373921268/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="22" height="22" rx="2.5" fill="#0A66C2" stroke="none"/>
     <g fill="white" stroke="none">
       <circle cx="6.3" cy="6.4" r="1.8"/>
       <path d="M4.75 9.3h3.1v10h-3.1zM10 9.3h3v1.37h.04c.42-.79 1.44-1.63 2.97-1.63 3.17 0 3.76 2.09 3.76 4.8v5.46h-3.13v-4.84c0-1.15-.02-2.65-1.61-2.65-1.62 0-1.88 1.26-1.88 2.57v4.92H10z"/>
-    </g></svg> LinkedIn</a>
-          <a class="button secondary" href="https://www.instagram.com/jaime.minghong/" lang="en"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs>
+    </g></svg> LinkedIn<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+            <a class="button glass" href="https://www.instagram.com/jaime.minghong/" lang="en"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs>
       <radialGradient id="instagram-color" cx="24%" cy="103%" r="115%">
         <stop stop-color="#FFD600"/><stop offset=".27" stop-color="#FF7A00"/>
         <stop offset=".53" stop-color="#FF0169"/><stop offset=".78" stop-color="#D300C5"/>
@@ -150,17 +221,25 @@
     <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instagram-color)" stroke="none"/>
     <rect x="5" y="5" width="14" height="14" rx="4.2" stroke="white"/>
     <circle cx="12" cy="12" r="3.4" stroke="white"/>
-    <circle cx="16.45" cy="7.55" r="1" fill="white" stroke="none"/></svg> Instagram</a>
-        </div>
-      </section>
-      <section>
-        <h2>Academic profiles</h2>
-        <p>I am a member of the <a lang="en" href="https://www.fsv-lab.com/team">Future Spaces Vision Lab</a>.</p>
-        <div class="profile-links">
-          <a class="button secondary" href="https://orcid.org/0009-0008-4764-4977"><span class="orcid-mark" aria-hidden="true">iD</span> 0009-0008-4764-4977</a>
-        </div>
-      </section>
+    <circle cx="16.45" cy="7.55" r="1" fill="white" stroke="none"/></svg> Instagram<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          </div>
+        </section>
+        <section>
+          <h3>Academic profiles</h3>
+          <p>I am a member of the <a lang="en" href="https://www.fsv-lab.com/team">Future Spaces Vision Lab<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>.</p>
+          <a class="orcid-id" href="https://orcid.org/0009-0008-4764-4977"><span class="orcid-mark" aria-hidden="true">iD</span> 0009-0008-4764-4977 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        </section>
+      </div>
+      <div class="end"><span lang="en">© Minghong Zhang</span><a href="#about">Back to top<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
     </div>
   </footer>
+  <dialog id="citation" aria-labelledby="cite-heading">
+    <div class="dialog-head"><h2 id="cite-heading">Cite this work</h2><button class="close" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="formats segmented"><button data-format="plain" aria-pressed="true">Text</button><button data-format="bib" aria-pressed="false">BibTeX</button></div>
+    <pre tabindex="0"></pre>
+    <div class="dialog-actions"><a class="download" download><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Download</a><button class="button primary copy-citation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>Copy citation</button></div>
+    <div class="status" role="status"></div>
+  </dialog>
+  <div class="toast" role="status"></div>
 </body>
 </html>
