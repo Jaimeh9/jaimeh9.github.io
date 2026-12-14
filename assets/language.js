@@ -3,6 +3,9 @@
   const all = (s, parent = document) => [...parent.querySelectorAll(s)];
   const root = document.documentElement;
   const zh = root.lang.startsWith('zh');
+  root.classList.add('js');
+  // Avoid transitioning from the platform's unstyled button / link colors.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('boot')));
   const t = (a,b) => zh ? b : a;
   const header = $('.site-header');
   const nav = $('.site-nav');
@@ -12,6 +15,10 @@
   const lang = $('.language');
   const alt = lang.getAttribute('href');
   const years = $('.years');
+  const layouts = $('.layouts');
+  const paperList = $('.publications');
+  const progress = $('.progress');
+  const historyLine = $('.timeline');
   const papers = all('.publication');
   const theme = $('.theme');
   const dialog = $('#citation');
@@ -65,11 +72,55 @@
     group.style.setProperty('--pill-x', item.offsetLeft+'px');
     group.classList.add('ready');
   }
+  function layoutFor(button, animate=false) {
+    const mode = button.dataset.layout;
+    const moving = animate && !reduce.matches && !$('.hero.still');
+    const visible = moving ? papers.filter(p=>!p.hidden) : [];
+    const frames = visible.map(p=>{
+      const art = $('.art',p);
+      art.getAnimations().forEach(a=>a.cancel());
+      return art.getBoundingClientRect();
+    });
+    const narrow = matchMedia('(max-width:530px)').matches;
+    paperList.classList.toggle('gallery', mode==='grid');
+    all('button', layouts).forEach(b=>{
+      b.setAttribute('aria-pressed',String(b===button));
+      b.title=b.getAttribute('aria-label');
+    });
+    if (narrow && animate && button.matches(':focus-visible')) $('[aria-pressed="false"]',layouts).focus({preventScroll:true});
+    slide(layouts);
+    if (animate) {
+      try { localStorage.setItem('jh-layout',mode) } catch {}
+      // Keep each artwork in view as it travels between the two layouts.
+      visible.forEach((p,i)=>{
+        const art=$('.art',p), copy=$('.pub-content',p);
+        const a=frames[i], b=art.getBoundingClientRect();
+        if (b.top>innerHeight || b.bottom<0 || !a.width || !b.width) return;
+        const dx=a.left-b.left, dy=a.top-b.top;
+        const ratio=a.width/b.width;
+        const from = 'translate(' + dx + 'px,' + dy + 'px) scale(' + ratio + ')';
+        const onscreen=a.top<innerHeight && a.bottom>0;
+        const opts={duration:510, easing:'cubic-bezier(.22,.78,.26,1)',fill:'backwards'};
+        art.animate([{transform:onscreen?from:'translateY(12px)',opacity:onscreen?.84:0,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0',opacity:1}],opts);
+        copy.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1,transform:'none'}],{...opts,delay:85,duration:375});
+      });
+      schedule();
+    }
+  }
+  all('button',layouts).forEach(b=>b.onclick=()=>{
+    if(b.getAttribute('aria-pressed')!=='true') layoutFor(b,true);
+  });
+  let preference;
+  try { preference=localStorage.getItem('jh-layout') } catch {}
+  layoutFor($(preference==='grid'?'[data-layout="grid"]':'[data-layout="list"]',layouts));
   function languageTarget(){
     lang.setAttribute('href',alt + (year ? '?year='+year : '') + (current>0 ? links[current].hash : ''));
   }
   function update(){
     const top = header.offsetHeight;
+    const bounds=historyLine.getBoundingClientRect();
+    const progressY=Math.max(0, Math.min(1, (innerHeight*.81-bounds.top) / (bounds.height*.8)));
+    historyLine.style.setProperty('--length',progressY.toFixed(3));
     let index = 0;
     const positions = sections.map(s=>s.getBoundingClientRect().top);
     if (scrollY+innerHeight >= root.scrollHeight-2){
@@ -79,6 +130,8 @@
       positions.forEach((y,i)=>{ if(y<=top+Math.min(90,innerHeight*.12)) index=i });
     }
     header.classList.toggle('scrolled',scrollY>12);
+    const fraction = Math.max(0,Math.min(1,scrollY/Math.max(1,root.scrollHeight-innerHeight)));
+    progress.style.setProperty('--read',(1-fraction).toFixed(4));
     if(current===index) return;
     current=index;
     links.forEach((link,i)=>{
@@ -98,6 +151,7 @@
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',()=>{toggleMenu(false);all('.segmented').forEach(slide);schedule()});
   addEventListener('pageshow',schedule);
+  document.fonts?.ready.then(()=>{all('.segmented').forEach(slide);schedule()});
   if (!reduce.matches && 'IntersectionObserver' in window) {
     const reveal=new IntersectionObserver(entries=>{
       entries.forEach(({target,isIntersecting,boundingClientRect})=>{
@@ -116,15 +170,21 @@
     year = button.dataset.filter;
     all('button',years).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     slide(years);
+    const shown=papers.filter(p=>!year||year===p.dataset.year);
     papers.forEach(row=>{
+      row.classList.toggle('single-last',shown.length%2===1 && row===shown[shown.length-1]);
       row.hidden = !!year && year!==row.dataset.year;
       row.classList.remove('enter');
     });
     if(animate){
+      $('.paper-total').textContent=zh?'显示 '+shown.length+' 篇论文':shown.length+' publications shown';
       const url = new URL(location.href);
       if(year) url.searchParams.set('year',year);
       else url.searchParams.delete('year');
       try{ history.replaceState(null,'',url) }catch{}
+      if(reduce.matches || $('.hero.still')){
+        languageTarget();schedule();return;
+      }
       void years.offsetWidth;
       papers.filter(row=>!row.hidden).forEach((row,i)=>{
         row.style.animationDelay=(i*46)+'ms';

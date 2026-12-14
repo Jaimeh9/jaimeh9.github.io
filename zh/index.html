@@ -12,17 +12,27 @@
   <link rel="alternate" href="../index.html" hreflang="en">
   <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="../assets/favicon.png?v=blue-j-2" sizes="64x64" type="image/png">
-  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('jh-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="../assets/site.css?v=tide-3">
-  <script defer src="../assets/language.js?v=tide-3"></script>
-  <script defer src="../assets/field.js?v=tide-3"></script>
-  <script defer src="../assets/studies.js?v=tide-3"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('boot','js');
+      if (document.hidden) root.classList.add('static-entry');
+      try {
+        if (localStorage.getItem('jh-theme') === 'dark') root.dataset.theme = 'dark';
+        if (localStorage.getItem('jh-pause') === 'yes') root.classList.add('static-entry');
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/site.css?v=prism-1">
+  <script defer src="../assets/language.js?v=prism-1" onerror="document.documentElement.classList.remove('js','boot')"></script>
+  <script defer src="../assets/field.js?v=prism-1"></script>
+  <script defer src="../assets/studies.js?v=prism-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#about" lang="en"><span class="brand-dot" aria-hidden="true"></span>Minghong Zhang</a>
+      <a class="wordmark" href="#about" lang="en"><span class="brand-dot" aria-hidden="true"><svg class="progress" viewBox="0 0 40 40"><circle fill="none" cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" pathLength="1"/></svg></span>Minghong Zhang</a>
       <nav class="site-nav segmented" aria-label="主导航" id="navigation">
         <a href="#about" aria-current="location">简介</a>
         <a href="#research">学术发表</a>
@@ -38,38 +48,64 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="hero" id="about" aria-labelledby="name">
-      <div class="atmosphere" aria-hidden="true"><canvas id="field"></canvas></div>
+      <div class="atmosphere" aria-hidden="true"><div class="lattice"></div><canvas id="field"></canvas></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="role">智能制造与机器人专业博士生</p>
           <h1 id="name"><span class="main-name">张明鈜 <svg class="signature" aria-hidden="true" viewBox="0 0 190 96" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M23 24C45 14 96 5 95 10C94 14 70 15 65 24C57 38 32 89 13 83C-1 79 37 55 64 49M46 24L75 15M80 44C82 32 59 47 59 56C59 64 76 46 81 40C71 60 78 58 94 41C87 58 90 56 109 39L100 55Q125 26 116 44L111 54Q137 27 129 43C118 67 159 31 145 35C139 36 131 50 138 53Q148 56 169 41M99 30L102 26"/><path pathLength="1" d="M45 78Q102 60 183 59"/></svg></span><span class="english-name" lang="en">Minghong (Jaime) Zhang</span></h1>
           <p class="affiliation"><a href="https://designschool.sustech.edu.cn/cn/about">南方科技大学创新创意设计学院<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></p>
-          <p class="intro">我探索如何借助机器人、沉浸式界面和生理计算，帮助人们感知、理解和调节身体状态。</p>
+          <p class="intro">我探索如何借助<span class="term">机器人、</span><span class="term">沉浸式界面</span>和<span class="term">生理计算，</span><span class="term">帮助人们</span>感知、理解和调节<span class="term">身体状态。</span></p>
           <div class="hero-actions">
             <a class="button primary" href="#research">浏览研究成果 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
             <a class="button glass" href="https://orcid.org/0009-0008-4764-4977"><span class="orcid-mark" aria-hidden="true">iD</span> ORCID <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
           </div>
         </div>
         <figure class="portrait">
-          <div class="orbit outer"><i></i></div><div class="orbit inner"><i></i></div>
-          <div class="portrait-frame">
+          <div class="dial" aria-hidden="true">
+    <svg class="calibration" viewBox="0 0 520 520" fill="none">
+      <circle class="guide" cx="260" cy="260" r="246"/>
+      <circle class="guide" cx="260" cy="260" r="216"/>
+      <path class="fine" d="M269.9 33.22L270.08 29.22M279.78 33.86L280.13 29.88M289.63 34.94L290.15 30.98M299.42 36.45L300.11 32.51M309.13 38.38L310 34.48M328.26 43.51L329.46 39.69M337.64 46.69L339.01 42.93M346.87 50.28L348.4 46.58M355.93 54.27L357.62 50.64M364.82 58.65L366.66 55.1M381.97 68.55L384.12 65.18M390.2 74.05L392.5 70.78M398.19 79.91L400.62 76.74M405.91 86.11L408.48 83.04M413.36 92.64L416.06 89.69M427.36 106.64L430.31 103.94M433.89 114.09L436.96 111.52M440.09 121.81L443.26 119.38M445.95 129.8L449.22 127.5M451.45 138.03L454.82 135.88M461.35 155.18L464.9 153.34M465.73 164.07L469.36 162.38M469.72 173.13L473.42 171.6M473.31 182.36L477.07 180.99M476.49 191.74L480.31 190.54M481.62 210.87L485.52 210M483.55 220.58L487.49 219.89M485.06 230.37L489.02 229.85M486.14 240.22L490.12 239.87M486.78 250.1L490.78 249.92M486.78 269.9L490.78 270.08M486.14 279.78L490.12 280.13M485.06 289.63L489.02 290.15M483.55 299.42L487.49 300.11M481.62 309.13L485.52 310M476.49 328.26L480.31 329.46M473.31 337.64L477.07 339.01M469.72 346.87L473.42 348.4M465.73 355.93L469.36 357.62M461.35 364.82L464.9 366.66M451.45 381.97L454.82 384.12M445.95 390.2L449.22 392.5M440.09 398.19L443.26 400.62M433.89 405.91L436.96 408.48M427.36 413.36L430.31 416.06M413.36 427.36L416.06 430.31M405.91 433.89L408.48 436.96M398.19 440.09L400.62 443.26M390.2 445.95L392.5 449.22M381.97 451.45L384.12 454.82M364.82 461.35L366.66 464.9M355.93 465.73L357.62 469.36M346.87 469.72L348.4 473.42M337.64 473.31L339.01 477.07M328.26 476.49L329.46 480.31M309.13 481.62L310 485.52M299.42 483.55L300.11 487.49M289.63 485.06L290.15 489.02M279.78 486.14L280.13 490.12M269.9 486.78L270.08 490.78M250.1 486.78L249.92 490.78M240.22 486.14L239.87 490.12M230.37 485.06L229.85 489.02M220.58 483.55L219.89 487.49M210.87 481.62L210 485.52M191.74 476.49L190.54 480.31M182.36 473.31L180.99 477.07M173.13 469.72L171.6 473.42M164.07 465.73L162.38 469.36M155.18 461.35L153.34 464.9M138.03 451.45L135.88 454.82M129.8 445.95L127.5 449.22M121.81 440.09L119.38 443.26M114.09 433.89L111.52 436.96M106.64 427.36L103.94 430.31M92.64 413.36L89.69 416.06M86.11 405.91L83.04 408.48M79.91 398.19L76.74 400.62M74.05 390.2L70.78 392.5M68.55 381.97L65.18 384.12M58.65 364.82L55.1 366.66M54.27 355.93L50.64 357.62M50.28 346.87L46.58 348.4M46.69 337.64L42.93 339.01M43.51 328.26L39.69 329.46M38.38 309.13L34.48 310M36.45 299.42L32.51 300.11M34.94 289.63L30.98 290.15M33.86 279.78L29.88 280.13M33.22 269.9L29.22 270.08M33.22 250.1L29.22 249.92M33.86 240.22L29.88 239.87M34.94 230.37L30.98 229.85M36.45 220.58L32.51 219.89M38.38 210.87L34.48 210M43.51 191.74L39.69 190.54M46.69 182.36L42.93 180.99M50.28 173.13L46.58 171.6M54.27 164.07L50.64 162.38M58.65 155.18L55.1 153.34M68.55 138.03L65.18 135.88M74.05 129.8L70.78 127.5M79.91 121.81L76.74 119.38M86.11 114.09L83.04 111.52M92.64 106.64L89.69 103.94M106.64 92.64L103.94 89.69M114.09 86.11L111.52 83.04M121.81 79.91L119.38 76.74M129.8 74.05L127.5 70.78M138.03 68.55L135.88 65.18M155.18 58.65L153.34 55.1M164.07 54.27L162.38 50.64M173.13 50.28L171.6 46.58M182.36 46.69L180.99 42.93M191.74 43.51L190.54 39.69M210.87 38.38L210 34.48M220.58 36.45L219.89 32.51M230.37 34.94L229.85 30.98M240.22 33.86L239.87 29.88M250.1 33.22L249.92 29.22"/>
+      <path class="major" d="M317.46 45.56L319.79 36.87M371 67.74L375.5 59.95M452.26 149L460.05 144.5M474.44 202.54L483.13 200.21M474.44 317.46L483.13 319.79M452.26 371L460.05 375.5M371 452.26L375.5 460.05M317.46 474.44L319.79 483.13M202.54 474.44L200.21 483.13M149 452.26L144.5 460.05M67.74 371L59.95 375.5M45.56 317.46L36.87 319.79M45.56 202.54L36.87 200.21M67.74 149L59.95 144.5M149 67.74L144.5 59.95M202.54 45.56L200.21 36.87"/>
+      <path class="cardinal" d="M260 40L260 28M415.56 104.44L424.05 95.95M480 260L492 260M415.56 415.56L424.05 424.05M260 480L260 492M104.44 415.56L95.95 424.05M40 260L28 260M104.44 104.44L95.95 95.95"/>
+      <g class="sweep">
+        <circle cx="260" cy="260" r="246" pathLength="360" stroke-dasharray="43 30 2 52 69 111 8 45"/>
+        <circle cx="260" cy="260" r="215" pathLength="360" stroke-dasharray="74 155 25 106" opacity=".58"/>
+      </g>
+    </svg>
+    <span class="bead pearl"></span><span class="bead spark"></span>
+  </div>
+          <button class="portrait-frame" type="button" aria-label="张明鈜肖像，点击触发光波涟漪" disabled>
             <img src="../assets/portrait.jpg?v=7ddeba78" width="1200" height="1200" alt="张明鈜戴着眼镜、身穿黑色衬衫的肖像" fetchpriority="high">
-          </div>
+          </button><span class="echo" aria-hidden="true"></span>
         </figure>
       </div>
-      <button class="motion" aria-label="暂停动画" hidden><span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12" stroke-width="2.7"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></svg></button>
+      <div class="visual-controls" hidden>
+        <div class="scenes" role="group" aria-label="背景效果">
+          <button data-scene="wave" aria-label="流光" aria-pressed="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c4 0 5-6 10-1s6 2 10 0M2 13c4 0 5-6 10-1s6 2 10 0M2 18c4 0 5-6 10-1s6 2 10 0"/></svg></button>
+          <button data-scene="dots" aria-label="粒子" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g stroke="none" fill="currentColor"><circle cx="5" cy="5" r="1.55"/><circle cx="12" cy="5" r="1.55"/><circle cx="19" cy="5" r="1.55"/><circle cx="5" cy="12" r="1.55"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="1.55"/><circle cx="5" cy="19" r="1.55"/><circle cx="12" cy="19" r="1.55"/><circle cx="19" cy="19" r="1.55"/></g></svg></button>
+        </div>
+        <button class="motion" aria-label="暂停动画"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12" stroke-width="2.7"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></svg></button>
+      </div>
     </section>
     <section class="research" id="research" aria-labelledby="research-heading">
       <div class="wrap">
         <div class="section-heading">
           <h2 id="research-heading">学术发表</h2>
-          <div class="years segmented enhance" role="group" aria-label="按年份筛选">
-            <button aria-pressed="true" data-filter="">全部</button><button aria-pressed="false" data-filter="2026">2026</button><button aria-pressed="false" data-filter="2025">2025</button>
+          <div class="pub-controls enhance">
+          <div class="years segmented" role="group" aria-label="按年份筛选">
+            <button aria-pressed="true" aria-controls="works" data-filter="">全部</button><button aria-pressed="false" aria-controls="works" data-filter="2026">2026</button><button aria-pressed="false" aria-controls="works" data-filter="2025">2025</button>
+          </div>
+          <div class="layouts segmented" role="group" aria-label="论文排列方式">
+            <button data-layout="list" aria-controls="works" aria-pressed="true" aria-label="列表视图"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1" stroke-width="2"/></svg></button>
+            <button data-layout="grid" aria-controls="works" aria-pressed="false" aria-label="画廊视图"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.4"/></svg></button>
+          </div>
           </div>
         </div>
-        <ol class="publications">
+        <span class="paper-total sr-only" role="status"></span>
+        <ol class="publications" id="works">
           <li class="publication" data-year="2026" id="paper-1">
-    <a class="art" href="https://doi.org/10.1080/10447318.2026.2776754" tabindex="-1" aria-label="YOUBLUE：探索面向内感受敏感性的具身机器人生物反馈系统"><canvas class="study" data-study="0" width="510" height="348" aria-hidden="true"></canvas></a>
+    <a class="art" href="https://doi.org/10.1080/10447318.2026.2776754" tabindex="-1" aria-label="YOUBLUE：探索面向内感受敏感性的具身机器人生物反馈系统"><canvas class="study" data-study="0" width="680" height="464" aria-hidden="true"></canvas><span class="art-open"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a>
     <div class="pub-content">
       <div class="venue"><span>IJHCI（Q1）<small class="inline-year"> · 2026</small></span><span lang="en">International Journal of Human–Computer Interaction</span></div>
       <h3><a href="https://doi.org/10.1080/10447318.2026.2776754">YOUBLUE：探索面向内感受敏感性的具身机器人生物反馈系统</a></h3>
@@ -88,10 +124,9 @@
 }</template>
       <template class="plain">Minghong Zhang, Jiakun Pei, Zixian Lei, Mirna Zordan (2026). YOUBLUE: Exploring an Embodied Robotic Biofeedback System for Interoceptive Sensibility. International Journal of Human–Computer Interaction. https://doi.org/10.1080/10447318.2026.2776754</template>
     </div>
-    <span class="year">2026</span>
   </li>
 <li class="publication" data-year="2026" id="paper-2">
-    <a class="art" href="https://doi.org/10.1145/3772363.3799149" tabindex="-1" aria-label="YOU and BLUE：基于闭环生理计算的膈肌呼吸再训练具身机器人"><canvas class="study" data-study="1" width="510" height="348" aria-hidden="true"></canvas></a>
+    <a class="art" href="https://doi.org/10.1145/3772363.3799149" tabindex="-1" aria-label="YOU and BLUE：基于闭环生理计算的膈肌呼吸再训练具身机器人"><canvas class="study" data-study="1" width="680" height="464" aria-hidden="true"></canvas><span class="art-open"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a>
     <div class="pub-content">
       <div class="venue"><span>CHI 2026 Extended Abstracts</span></div>
       <h3><a href="https://doi.org/10.1145/3772363.3799149">YOU and BLUE：基于闭环生理计算的膈肌呼吸再训练具身机器人</a></h3>
@@ -110,10 +145,9 @@
 }</template>
       <template class="plain">Minghong Zhang, Jiakun Pei, Mirna Zordan (2026). YOU and BLUE: An Embodied Robotic Agent for Diaphragmatic Breathing Retraining through Closed-Loop Physiological Computing. CHI 2026 Extended Abstracts. https://doi.org/10.1145/3772363.3799149</template>
     </div>
-    <span class="year">2026</span>
   </li>
 <li class="publication" data-year="2026" id="paper-3">
-    <a class="art" href="https://doi.org/10.1145/3731459.3779331" tabindex="-1" aria-label="让人有所感的机器人：理解人们对用于情绪调节的机器人生物反馈的感知"><canvas class="study" data-study="2" width="510" height="348" aria-hidden="true"></canvas></a>
+    <a class="art" href="https://doi.org/10.1145/3731459.3779331" tabindex="-1" aria-label="让人有所感的机器人：理解人们对用于情绪调节的机器人生物反馈的感知"><canvas class="study" data-study="2" width="680" height="464" aria-hidden="true"></canvas><span class="art-open"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a>
     <div class="pub-content">
       <div class="venue"><span>TEI 2026</span></div>
       <h3><a href="https://doi.org/10.1145/3731459.3779331">让人有所感的机器人：理解人们对用于情绪调节的机器人生物反馈的感知</a></h3>
@@ -132,10 +166,9 @@
 }</template>
       <template class="plain">Minghong Zhang, Jiakun Pei, Mirna Zordan (2026). Robots that Make You Feel: Understanding Perceptions of Robotic Biofeedback for Emotion Regulation. TEI 2026. https://doi.org/10.1145/3731459.3779331</template>
     </div>
-    <span class="year">2026</span>
   </li>
 <li class="publication" data-year="2025" id="paper-4">
-    <a class="art" href="https://doi.org/10.1145/3757374.3771478" tabindex="-1" aria-label="一种通过生理计算和几何编码可视化材料感知的生物传感系统"><canvas class="study" data-study="3" width="510" height="348" aria-hidden="true"></canvas></a>
+    <a class="art" href="https://doi.org/10.1145/3757374.3771478" tabindex="-1" aria-label="一种通过生理计算和几何编码可视化材料感知的生物传感系统"><canvas class="study" data-study="3" width="680" height="464" aria-hidden="true"></canvas><span class="art-open"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a>
     <div class="pub-content">
       <div class="venue"><span>SIGGRAPH Asia 2025 Posters</span></div>
       <h3><a href="https://doi.org/10.1145/3757374.3771478">一种通过生理计算和几何编码可视化材料感知的生物传感系统</a></h3>
@@ -154,10 +187,9 @@
 }</template>
       <template class="plain">Mirna Zordan, Enza Migliore, Minghong Zhang, Peiyue Lin (2025). A Bio-sensing System for Visualizing Material Perceptions through Physiological Computing and Geometric Encoding. SIGGRAPH Asia 2025 Posters. https://doi.org/10.1145/3757374.3771478</template>
     </div>
-    <span class="year">2025</span>
   </li>
 <li class="publication" data-year="2025" id="paper-5">
-    <a class="art" href="https://doi.org/10.1145/3786995.3787042" tabindex="-1" aria-label="Fourfolds：通过肌电视觉生物反馈与摄像头动作追踪增强本体感知"><canvas class="study" data-study="4" width="510" height="348" aria-hidden="true"></canvas></a>
+    <a class="art" href="https://doi.org/10.1145/3786995.3787042" tabindex="-1" aria-label="Fourfolds：通过肌电视觉生物反馈与摄像头动作追踪增强本体感知"><canvas class="study" data-study="4" width="680" height="464" aria-hidden="true"></canvas><span class="art-open"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a>
     <div class="pub-content">
       <div class="venue"><span>ICHEC 2025</span></div>
       <h3><a href="https://doi.org/10.1145/3786995.3787042">Fourfolds：通过肌电视觉生物反馈与摄像头动作追踪增强本体感知</a></h3>
@@ -176,7 +208,6 @@
 }</template>
       <template class="plain">Xufeng Chang, Xinan Yang, Minghong Zhang, Mirna Zordan (2025). Fourfolds: Enhanching Proprioceptive Awareness through Visual Electromyography Biofeedback and Camera-Based Motion Tracking. ICHEC 2025. https://doi.org/10.1145/3786995.3787042</template>
     </div>
-    <span class="year">2025</span>
   </li>
         </ol>
       </div>
