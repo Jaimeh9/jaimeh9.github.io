@@ -83,6 +83,10 @@
     });
     const narrow = matchMedia('(max-width:530px)').matches;
     paperList.classList.toggle('gallery', mode==='grid');
+    for (const image of all('img.study',paperList)) {
+      if (!image.dataset.listSizes) image.dataset.listSizes = image.sizes;
+      image.sizes = mode==='grid' ? 'auto, (max-width:600px) 90vw, (max-width:760px) 540px, (max-width:1300px) 42vw, 560px' : image.dataset.listSizes;
+    }
     all('button', layouts).forEach(b=>{
       b.setAttribute('aria-pressed',String(b===button));
       b.title=b.getAttribute('aria-label');

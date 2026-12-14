@@ -1,253 +1,202 @@
-(function lightField() {
+// The surface is sampled as separate points. All rows share a slow, continuous current.
+(function particleField() {
   const canvas = document.querySelector('#field');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const root = document.documentElement;
   const hero = document.querySelector('.hero');
-  const lens = hero.querySelector('.portrait');
-  const photo = lens.querySelector('button');
-  const dial = lens.querySelector('.dial');
-  const echo = lens.querySelector('.echo');
-  const controls = hero.querySelector('.visual-controls');
-  const scenes = controls.querySelector('.scenes');
-  const toggle = controls.querySelector('.motion');
-  const modes = [...controls.querySelectorAll('[data-scene]')];
+  const portrait = hero.querySelector('.portrait');
+  const photo = portrait.querySelector('.portrait-frame');
+  const echo = portrait.querySelector('.echo');
+  const toggle = hero.querySelector('.motion');
   const mobile = matchMedia('(max-width:760px)');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   const zh = root.lang.startsWith('zh');
-  const read = key=>{ try { return localStorage.getItem('jh-'+key) } catch { return null } };
-  const save = (key,value)=>{ try { localStorage.setItem('jh-'+key,value) } catch {} };
-  const {min,max,cos,sin,exp,PI} = Math;
-  const tau = 2*PI;
+  const {min, max, sin, cos, tanh, exp, round, PI} = Math;
   const bell = n=>exp(-n*n);
-  const unit = n=>max(0,min(1,n));
-  const smooth = v=>unit(v)**2*(3-2*unit(v));
-  let w=0,h=0,origin=.73,time=0,hit=-5,last=0,handle=0,nextFrame=0;
-  let paused=reduce.matches || read('pause')==='yes', inView=false;
-  let dots=read('scene')==='dots', cursor=0, target=0, x=.6, y=.5;
-  let columns=[], sheen, shaft, edgeLight;
-  // Reuse the two row buffers even on high-density screens.
-  let edge=new Float32Array(321),next=new Float32Array(321);
-  const colors=[
-    ['#39b9f8','#2884f5','#476aff','#58a7ff','#1b84fc','#146dfe'],
-    ['#72ceff','#57e6ff','#589dff','#7084ff','#59c1ff','#8cd4ff']
+  const tau=2*PI;
+  const palettes = [
+    ['#246cef','#287ef7','#039eed','#137bfb','#4b67fa','#528bee'],
+    ['#6787ff','#3797ff','#61e7ff','#42bfff','#738eff','#66c9ff']
   ];
-  const night=()=>root.dataset.theme==='dark';
-  const gradient=(stops)=>{
-    const g=ctx.createLinearGradient(0,0,w,0);
-    for(const [at,c] of stops)g.addColorStop(at,c);
-    return g;
-  };
-  function materials(){
-    const dark=night();
-    const left=mobile.matches?.67:.32;
-    const blue=dark?'74,178,255':'21,115,255';
-    const lilac=dark?'89,104,255':'61,99,239';
-    sheen=gradient([[0,'rgba('+blue+','+left+')'],[.21,'rgba('+lilac+','+(left*.82)+')'],[.53,'rgba('+blue+',.66)'],[.76,'rgba('+lilac+',.83)'],[1,'rgba('+blue+',.95)']]);
-    shaft=gradient([[0,'#a2e7ff'],[.36,dark?'#4cb4ff':'#89baff'],[.68,'#6cefff'],[1,dark?'#517aff':'#798fff']]);
-    edgeLight=gradient([[0,'#d6fbffb0'],[.24,'#a5ffff'],[.61,'#ffffff'],[.92,'#e8faff'],[1,'#bdffff']]);
-  }
-  // A projected surface. The two styles share the same geometry and clock.
-  function profile(breath){
-    const small=mobile.matches;
-    const count=dots ? min(320,Math.ceil(w/(small?3.3:5.4))) : min(224,max(108,Math.ceil(w/7)));
-    const travel=(time-hit)/1.85;
-    for(let i=0;i<=count;i++){
-      const u=(i/count)*1.06-.03;
-      const col=columns[i] || (columns[i]={});
-      const cross=smooth((u-.411)/.227);
-      const right=smooth((u-.836)/.19);
-      const wave=sin(10*u-.43*time);
-      const reach=small?.87:.32+.66*cross;
-      const width=small?.121:.044+.082*cross;
-      const center=small?
-        .56+.051*cos(8*u+.59*breath)-.095*u :
-        .902+.047*sin(12*u-1.22)+.013*wave-.251*cross-.32*right
-        +.065*bell((u-.78)*8.2);
-      const impulse=travel<1?(1-travel)*bell((Math.abs(u-origin)-travel*.64)*13):0;
-      const falloff=cursor>.002?cursor*bell((u-x)*7)*bell((center-y)*3.7):0;
-      const twist=10.6*u+.45*breath+.32*sin(time*.32);
-      col.x=u*w;
-      col.center=(center-.12*impulse-.081*falloff)*h;
-      col.depth=width*h*(1+.27*breath+.3*falloff);
-      col.a=cos(twist)*reach*h;
-      col.b=sin(twist)*reach*h;
-      col.skew=(small?11:38)*wave;
-      col.alpha=small?.86:.35+.65*cross;
-      col.flare=impulse+falloff;
-    }
-    columns.length=count+1;
-  }
-  function ribbon(){
-    const dark=night(), small=mobile.matches;
-    const rows=small?68:100,flow=.4*sin(time*.43);
-    const frame=columns.length;
-    const power=small?.75:1;
-    const depthY = off=> .92*off+.28*sin(off*5.6+flow);
-    const pos = (c,v)=>{
-      const a=v*4.2+flow;
-      return c.center + c.depth*depthY(v-.5)+.118*(c.a*cos(a)-c.b*sin(a));
-    };
-    // Draw a continuous translucent sheet, then pick out individual threads.
+  let time=0, source=.735, impulse=-5, w=0, h=0;
+  let visible=false, paused=reduce.matches, handle=0, previous=0, next=0;
+  let weight=0, target=0, x=.6, y=.5, targetX=x, targetY=y;
+  let columns=[], rows=[];
+  let quietLeft=0, quietX=0, quietY=0, feather=1;
+  try { paused ||= localStorage.getItem('jh-pause')==='yes' } catch {}
 
-    for(let row=0;row<=rows;row++){
-      const v=row/rows,off=v-.5;
-      const a=.118*cos(v*4.2+flow), b=-.118*sin(v*4.2+flow), depth=depthY(off);
-      const reflect = bell((v-.41-.055*sin(time*.5))*13);
-      const blue = bell((v-.71)*7.4);
-      const sheenLine = bell((v-.84)*31);
-      ctx.beginPath();
-      for(let i=0;i<frame;i++){
-        const c=columns[i];
-        const py=c.center+c.depth*depth+c.a*a+c.b*b;
-        next[i]=py;
-        ctx.lineTo(c.x+c.skew*off,py);
-      }
-      const fiber = row%6===0;
-      ctx.strokeStyle=reflect>.83 || sheenLine>.65 || fiber ? edgeLight : (v<.32 || v>.82 ? shaft:sheen);
-      ctx.lineWidth=(fiber?1.05:.46)+(blue+sheenLine)*.25;
-      ctx.globalAlpha=min(.93,power*(.08+.17*sin(v*PI)+.42*reflect+.18*blue+.24*sheenLine));
-      ctx.stroke();
-      if(row){
-        for(let i=frame-1;i>=0;i--)ctx.lineTo(columns[i].x+columns[i].skew*(off-1/rows),edge[i]+.2);
-        ctx.closePath();
-        ctx.fillStyle=reflect>.45||sheenLine>.4 ? edgeLight : (v<.37||v>.805?shaft:sheen);
-        ctx.globalAlpha=power*(dark?.58:1)*(.027+.13*sin(v*PI)+.3*blue+.18*reflect+.2*sheenLine);
-        ctx.fill();
-      }
-      const previous=edge;edge=next;next=previous;
-    }
-    // The highlights follow the surface, including the pointer's ripple.
-    for(let i=0;i<(small?72:170);i++){
-      // Interpolate along the sheet so the highlights don't snap between samples.
-      const u=((i*.6180339+time*(.009+.003*(i%4)))%1)*(frame-1);
-      const k=Math.floor(u), f=u-k, c=columns[k], d=columns[k+1];
-      const v=(i*.430217)%1;
-      const px=c.x+(d.x-c.x)*f+(c.skew+(d.skew-c.skew)*f)*(v-.5);
-      const py=pos(c,v)*(1-f)+pos(d,v)*f;
-      ctx.globalAlpha=c.alpha*(.55+.44*cos(i*13+time*1.65));
-      ctx.fillStyle=dark?'#a6f7ff':(i%3===0?'#7fc1ff':'white');
-      ctx.beginPath();ctx.arc(px,py,(.5+(i%8)*.145)*(small?.75:1)+c.flare,0,tau);ctx.fill();
-    }
-  }
-  function particles(){
+  function sample() {
     const small=mobile.matches;
-    const palette=colors[night()?1:0];
-    const groups=Array.from({length:48},()=>new Path2D());
-    const rows=small?37:55;
-    for(let j=0;j<=rows;j++){
-      const v=j/rows,off=v-.5;
-      const a=.119*cos(4.65*v+.6*sin(time*.46)), b=-.119*sin(4.65*v+.6*sin(time*.46));
-      const depth=1.68*off+.24*sin(v*6.3+time*.52);
-      const strength=.22+.56*sin(v*PI);
-      for(const col of columns){
-        const px=col.x+col.skew*off;
-        const py=col.center+col.depth*depth+col.a*a+col.b*b;
-        const level=min(8,Math.round(9.7*col.alpha*strength*(1+.27*col.flare)));
-        if(level===0 || py<0 || py>h+2) continue;
-        const radius=(small?.82:1.02)*(.62+.67*v+.62*col.flare);
-        const path=groups[Math.floor(v*5.99)*8+level-1];
-        path.moveTo(px+radius,py);path.arc(px,py,radius,0,tau);
-      }
-    }
-    groups.forEach((path,i)=>{
-      ctx.fillStyle=palette[Math.floor(i/8)];
-      ctx.globalAlpha=(1+i%8)/9;
-      ctx.fill(path);
+    const n=min(402,Math.ceil(w/(small?3.7:5.15)));
+    const steps=small?31:46;
+    columns=Array.from({length:n+1},(_,i)=>{
+      const u=i/n*1.12-.06;
+      const curve=u-(small?0:.038*bell((u-.332)*6));
+      const rise=.5+.5*tanh((curve-.548)*7.2);
+      const right=.5+.5*tanh((u-.972)*6.85);
+      const base=small ? .566-.121*u :
+        .873+.044*bell((curve-.256)*6.7)-.255*rise+.139*bell((u-.812)*6.5)-.333*right;
+      const depth=small ? .138 : .059+.135*rise;
+      const intensity=small?.81:.42+.58*rise;
+      return {u,base,depth,intensity,px:u*w,rise};
+    });
+    rows=Array.from({length:steps+1},(_,i)=>{
+      const s=i/steps, v=s*2-1;
+      return {
+        v, v2:v*v, shade:Math.floor(s*5.99),
+        strength:.068+.86*Math.pow(sin(s*PI),.82),
+        radius:(small?.88:1.1)*(.65+.48*s),
+        a:sin(v*2.74), b:cos(v*2.74)
+      };
     });
   }
-  function draw(){
-    if(!w||!h)return;
-    const breath=sin(time*tau/8);
-    ctx.clearRect(0,0,w,h);
-    profile(breath);
-    if(dots) particles(); else ribbon();
-    ctx.globalAlpha=1;
-    const pulse=max(0,1-(time-hit)/1.6);
-    const angle=breath*10+cursor*(x-origin)*13;
-    dial.style.setProperty('--bloom',(1+.012*breath+.039*pulse).toFixed(4));
-    dial.style.setProperty('--arc',angle.toFixed(2)+'deg');
+
+  // Use wide curves with different phase delays along the length and depth.
+  function surface() {
+    const small=mobile.matches;
+    const t=time*.39, breath=sin(time*tau/9.5);
+    const age=(time-impulse)/2.25;
+    const shift=.26*sin(t*.69);
+    for(const c of columns) {
+      const u=c.u;
+      const phase=(small?9.43:10.65)*u+shift;
+      const slow=sin(phase-t*.76);
+      const cross=cos(u*5.5+t*.58);
+      const mid=c.base+(small?.058:.016+c.rise*.024)*sin(phase-1.2+.53*breath)+(small?.017:.012)*slow;
+      const pointer=weight>.001 ? weight*bell((u-x)*5.7)*bell((mid-y)*3.2) : 0;
+      const pulse=age<1 ? (1-age)**2*(bell((u-source-age*.73)*9)+bell((u-source+age*.73)*9)) : 0;
+      const twist=(small?8.65:9.9)*u-.2+.68*breath+.41*cross;
+      c.y=h*(mid-.048*pointer-.062*pulse);
+      c.height=c.depth*h*(1+.11*slow+.095*breath+.17*pointer);
+      c.warp=.41+.19*cos(twist+.42);
+      c.sa=.64*sin(twist);c.sb=.64*cos(twist);
+      c.sway=(small?21:min(56,w*.041))*cos(phase+.51*breath);
+      c.turn=(small?10:min(24,w*.017))*slow;
+      c.bright=1+.16*pointer+.21*pulse;
+    }
   }
-  function tick(now){
-    const elapsed=now-last;
-    // Carry the remainder forward on 60, 90, 120 and 144 Hz displays.
-    if(now>=nextFrame-1){
-      if(last)time+=min(80,elapsed)*.001;
-      nextFrame=max(nextFrame || now,now-12)+1000/30;
-      last=now;
-      cursor+=(target-cursor)*.11;
+
+  function draw() {
+    if (!w || !h) return;
+    ctx.clearRect(0,0,w,h);
+    surface();
+    const dark=root.dataset.theme==='dark';
+    const ink=palettes[dark?1:0];
+    const buckets=Array.from({length:ink.length*10},()=>new Path2D());
+    for(const row of rows) {
+      const {v,v2,a,b,shade,strength,radius}=row;
+      for(const c of columns) {
+        const px=c.px + c.sway*v + c.turn*(v2-.33);
+        if(px < -3 || px > w+3) continue;
+        const offset=v*c.warp + c.sa*b + c.sb*a;
+        const py=c.y+c.height*offset;
+        if(py < -3 || py > h+3) continue;
+        // Gently thin the field around the copy and the links, including on tablets.
+        let alpha=strength*c.intensity*c.bright;
+        if(quietX && px<quietX+feather && py<quietY+feather) {
+          const dx=max(0,quietLeft-px,px-quietX),dy=max(0,py-quietY);
+          const d=min(1,(dx*dx+dy*dy)/(feather*feather));
+          alpha*=.32+.68*d*(2-d);
+        }
+        const level=min(10,round(10*alpha));
+        if(!level) continue;
+        const r=radius*c.bright*(.94+.06*c.rise);
+        const path=buckets[shade*10+level-1];
+        path.moveTo(px+r,py);
+        path.arc(px,py,r,0,tau);
+      }
+    }
+    buckets.forEach((path,i)=>{
+      ctx.fillStyle=ink[Math.floor(i/10)];
+      ctx.globalAlpha=(i%10+1)*(dark?.094:.099);
+      ctx.fill(path);
+    });
+    ctx.globalAlpha=1;
+  }
+  function tick(now) {
+    if (now>=next-1) {
+      const elapsed=previous?min(80,now-previous):0;
+      time+=elapsed*.001;
+      previous=now;
+      next=max(next||now,now-12)+1000/30;
+      const follow=1-exp(-elapsed/180);
+      weight+=(target-weight)*follow;
+      x+=(targetX-x)*follow;
+      y+=(targetY-y)*follow;
       draw();
     }
     handle=requestAnimationFrame(tick);
   }
-  function sync(){
+  function sync() {
     cancelAnimationFrame(handle);
-    last=nextFrame=0;
-    if(!inView || document.hidden)return;
+    previous=next=0;
     draw();
-    if(!paused)handle=requestAnimationFrame(tick);
+    if(visible && !document.hidden && !paused) handle=requestAnimationFrame(tick);
   }
-  function size(){
-    const rect=canvas.getBoundingClientRect(), frame=photo.getBoundingClientRect();
-    w=rect.width;h=rect.height;
+  function resize() {
+    const box=canvas.getBoundingClientRect();
+    const face=portrait.getBoundingClientRect();
+    w=box.width;h=box.height;
     if(!w||!h)return;
-    const ratio=min(devicePixelRatio,2,Math.sqrt(4800000/(w*h)));
-    origin=(frame.left+frame.width/2-rect.left)/w;
-    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    source=(face.left+face.width/2-box.left)/w;
+    const links=hero.querySelector('.hero-actions');
+    const lastLink=links.lastElementChild;
+    quietLeft=links.getBoundingClientRect().left-box.left;
+    quietX=mobile.matches?0:lastLink.getBoundingClientRect().right-box.left;
+    quietY=links.offsetParent.getBoundingClientRect().top+links.offsetTop+links.offsetHeight-box.top-2;
+    feather=min(92,h*.115);
+    const ratio=min(devicePixelRatio,2,Math.sqrt(4600000/(w*h)));
+    canvas.width=round(w*ratio);
+    canvas.height=round(h*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
-    materials();
-    if(!inView||document.hidden) draw();
+    sample();
     sync();
   }
-  function reset(){
+  function resetPointer() {
     target=0;
-    for(const prop of ['--mx','--my','--glint'])lens.style.removeProperty(prop);
+    for(const property of ['--mx','--my','--glint'])portrait.style.removeProperty(property);
   }
-  hero.addEventListener('pointermove',e=>{
-    if(paused || e.pointerType!=='mouse' || mobile.matches)return;
+  hero.addEventListener('pointermove',event=>{
+    if(paused || event.pointerType!=='mouse' || mobile.matches)return;
     const rect=canvas.getBoundingClientRect();
-    x=(e.clientX-rect.left)/w;y=(e.clientY-rect.top)/h;
+    targetX=(event.clientX-rect.left)/w;
+    targetY=(event.clientY-rect.top)/h;
+    if(weight<.01){x=targetX;y=targetY}
     target=1;
-    lens.style.setProperty('--mx',((x-.5)*13).toFixed(1)+'px');
-    lens.style.setProperty('--my',((y-.5)*11).toFixed(1)+'px');
-    lens.style.setProperty('--glint',(310+(x-origin)*98+(y-.5)*44).toFixed(1)+'deg');
+    portrait.style.setProperty('--mx',((targetX-.5)*11).toFixed(1)+'px');
+    portrait.style.setProperty('--my',((targetY-.5)*9).toFixed(1)+'px');
+    portrait.style.setProperty('--glint',(310+(targetX-source)*86+(targetY-.5)*41).toFixed(1)+'deg');
   },{passive:true});
-  hero.addEventListener('pointerleave',reset);
+  hero.addEventListener('pointerleave',resetPointer);
   photo.onclick=()=>{
     if(paused)return;
-    hit=time;
+    impulse=time;
     if(!reduce.matches){
       echo.getAnimations().forEach(a=>a.cancel());
-      echo.animate([{transform:'scale(1)',opacity:.92},{transform:'scale(1.5)',opacity:0}],{duration:1260,easing:'cubic-bezier(.21,.7,.42,1)'});
+      echo.animate([{transform:'scale(1)',opacity:.82},{transform:'scale(1.35)',opacity:0}],{duration:1250,easing:'cubic-bezier(.23,.73,.36,1)'});
     }
   };
-  function update(){
+  function update() {
     hero.classList.toggle('still',paused);
     photo.disabled=paused;
     toggle.classList.toggle('paused',paused);
-    toggle.title=zh?(paused?'播放动画':'暂停动画'):(paused?'Play animation':'Pause animation');
+    toggle.title=zh?(paused?'播放粒子动画':'暂停粒子动画'):(paused?'Play particle animation':'Pause particle animation');
     toggle.setAttribute('aria-label',toggle.title);
-    scenes.classList.toggle('dots',dots);
-    modes.forEach(b=>{
-      b.setAttribute('aria-pressed',String((b.dataset.scene==='dots')===dots));
-      b.title=b.getAttribute('aria-label');
-    });
-    if(paused){reset();cursor=0;hit=-5;echo.getAnimations().forEach(a=>a.cancel())}
+    if(paused){resetPointer();weight=0;impulse=-5;echo.getAnimations().forEach(a=>a.cancel())}
     sync();
   }
-  toggle.onclick=()=>{paused=!paused;save('pause',paused?'yes':'no');update()};
-  modes.forEach(b=>b.onclick=()=>{
-    if(b.getAttribute('aria-pressed')==='true')return;
-    dots=b.dataset.scene==='dots';
-    save('scene',b.dataset.scene);
+  toggle.onclick=()=>{
+    paused=!paused;
+    try {localStorage.setItem('jh-pause',paused?'yes':'no')} catch {}
     update();
-    if(!paused && !reduce.matches) canvas.animate([{opacity:.3},{opacity:1}],{duration:420,easing:'ease-out'});
-  });
-  controls.hidden=false;
-  new ResizeObserver(size).observe(canvas);
-  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync()}).observe(hero);
-  new MutationObserver(()=>{materials();sync()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  };
+  toggle.hidden=false;
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
+  new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-theme']});
   document.addEventListener('visibilitychange',sync);
   reduce.addEventListener('change',()=>{if(reduce.matches){paused=true;update()}});
-  size();update();
+  mobile.addEventListener('change',resetPointer);
+  resize();update();
 })();
