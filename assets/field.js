@@ -8,6 +8,7 @@
   const portrait = hero.querySelector('.portrait');
   const photo = portrait.querySelector('.portrait-frame');
   const echo = portrait.querySelector('.echo');
+  const strokes = hero.querySelectorAll('.signature path');
   const toggle = hero.querySelector('.motion');
   const mobile = matchMedia('(max-width:760px)');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
@@ -169,11 +170,22 @@
     portrait.style.setProperty('--glint',(310+(targetX-source)*86+(targetY-.5)*41).toFixed(1)+'deg');
   },{passive:true});
   hero.addEventListener('pointerleave',resetPointer);
+  function clearPortraitFeedback() {
+    for (const element of [echo, ...strokes]) {
+      element.getAnimations().forEach(animation=>animation.cancel());
+    }
+  }
   photo.onclick=()=>{
     if(paused)return;
     impulse=time;
     if(!reduce.matches){
-      echo.getAnimations().forEach(a=>a.cancel());
+      clearPortraitFeedback();
+      // Repeat the entrance strokes without the initial page-load delay.
+      const easing=getComputedStyle(root).getPropertyValue('--ease').trim();
+      strokes.forEach((path,i)=>path.animate(
+        {strokeDashoffset:['1','0']},
+        {duration:i ? 360 : 1000, delay:i ? 640 : 0, easing, fill:'backwards'}
+      ));
       echo.animate([{transform:'scale(1)',opacity:.82},{transform:'scale(1.35)',opacity:0}],{duration:1250,easing:'cubic-bezier(.23,.73,.36,1)'});
     }
   };
@@ -183,7 +195,7 @@
     toggle.classList.toggle('paused',paused);
     toggle.title=zh?(paused?'播放粒子动画':'暂停粒子动画'):(paused?'Play particle animation':'Pause particle animation');
     toggle.setAttribute('aria-label',toggle.title);
-    if(paused){resetPointer();weight=0;impulse=-5;echo.getAnimations().forEach(a=>a.cancel())}
+    if(paused){resetPointer();weight=0;impulse=-5;clearPortraitFeedback()}
     sync();
   }
   toggle.onclick=()=>{
